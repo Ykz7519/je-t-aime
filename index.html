@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Veux-tu être ma Valentine ?</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #ffe6e6; }
+        .container { margin-top: 50px; }
+        #yesBtn { background-color: #4CAF50; color: white; border: none; padding: 15px 32px; font-size: 16px; cursor: pointer; border-radius: 10px; }
+        #noBtn { background-color: #f44336; color: white; border: none; padding: 15px 32px; font-size: 16px; cursor: pointer; border-radius: 10px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueWp4eGZ3bmZ3bmZ3/l41lTfHODZ8L6XGak/giphy.gif" width="200">
+        <h1>Veux-tu être ma Valentine ? 🌹</h1>
+        <button id="yesBtn" onclick="celebrate()">Oui</button>
+        <button id="noBtn" onmouseover="moveButton()">Non</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            document.getElementById('noBtn').style.position = 'absolute';
+            document.getElementById('noBtn').style.left = x + 'px';
+            document.getElementById('noBtn').style.top = y + 'px';
+           
+            // Faire grossir le bouton OUI
+            const yesBtn = document.getElementById('yesBtn');
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 10) + 'px';
+            yesBtn.style.padding = (currentSize + 5) + 'px ' + (currentSize * 2) + 'px';
+        }
+
+        function celebrate() {
+            document.body.innerHTML = "<h1>YAY ! Je t'aime ! ❤️</h1><img src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueWp4eGZ3bmZ3bmZ3/3o7TKoWXlo3M1nKSYw/giphy.gif'>";
+        }
+    </script>
+</body>
+</html>
